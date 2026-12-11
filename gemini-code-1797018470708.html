@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroDirect Moldova — Продукты напрямую от фермеров</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1>AgroDirect Moldova</h1>
+      <p>Свежие продукты напрямую от хозяйств без посредников</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Панель поиска и фильтров -->
+    <section class="filters">
+      <input type="text" id="searchInput" placeholder="Поиск по продукту (например: мёд, вино, брынза)...">
+      
+      <select id="regionFilter">
+        <option value="all">Все регионы</option>
+        <option value="Тараклия">Тараклия</option>
+        <option value="Кагул">Кагул</option>
+        <option value="Комрат">Комрат</option>
+        <option value="Кишинёв">Кишинёв и пригород</option>
+        <option value="Бэлць">Бэлць</option>
+      </select>
+    </section>
+
+    <!-- Сетка карточек товаров -->
+    <section class="cards-grid" id="cardsGrid">
+      
+      <article class="card" data-region="Тараклия">
+        <div class="card-badge">Тараклия</div>
+        <h3>Домашнее сухое вино (Каберне / Мерло)</h3>
+        <p class="farmer">Хозяйство: Семья Стояновых, с. Кортен</p>
+        <p class="desc">Урожай 2026 года, выдержка в дубовых бочках. Возможна дегустация на месте и доставка в Кишинёв.</p>
+        <div class="card-footer">
+          <span class="price">45 MDL / литр</span>
+          <a href="tel:+37360000001" class="btn">Позвонить</a>
+        </div>
+      </article>
+
+      <article class="card" data-region="Кагул">
+        <div class="card-badge">Кагул</div>
+        <h3>Натуральный акациевый и разнотравный мёд</h3>
+        <p class="farmer">Пасека «Южный мёд», р-н Кагул</p>
+        <p class="desc">Собственная кочевая пасека, без сахара и добавок. Фасовка в стекло 0.5 л, 1 л и 3 л.</p>
+        <div class="card-footer">
+          <span class="price">120 MDL / кг</span>
+          <a href="tel:+37360000002" class="btn">Позвонить</a>
+        </div>
+      </article>
+
+      <article class="card" data-region="Комрат">
+        <div class="card-badge">Комрат</div>
+        <h3>Овечья брынза выдержанная</h3>
+        <p class="farmer">Ферма «Буджак», мун. Комрат</p>
+        <p class="desc">Традиционный рецепт из цельного овечьего молока. В рассоле, продажа от 1 кг.</p>
+        <div class="card-footer">
+          <span class="price">140 MDL / кг</span>
+          <a href="tel:+37360000003" class="btn">Позвонить</a>
+        </div>
+      </article>
+
+      <article class="card" data-region="Бэлць">
+        <div class="card-badge">Бэлць</div>
+        <h3>Яблоки сортов Голден и Айдаред</h3>
+        <p class="farmer">Сады «Норд-Агро», р-н Бэлць</p>
+        <p class="desc">Хранение в холодильнике, калиброванные. Продажа в розницу ящиками от 10 кг и мелким оптом.</p>
+        <div class="card-footer">
+          <span class="price">14 MDL / кг</span>
+          <a href="tel:+37360000004" class="btn">Позвонить</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const regionFilter = document.getElementById('regionFilter');
+    const cards = document.querySelectorAll('.card');
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase();
+      const region = regionFilter.value;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const cardRegion = card.getAttribute('data-region');
+        const matchesText = text.includes(query);
+        const matchesRegion = region === 'all' || cardRegion === region;
+
+        card.style.display = (matchesText && matchesRegion) ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    regionFilter.addEventListener('change', filterCards);
+  </script>
+
+</body>
+</html>
